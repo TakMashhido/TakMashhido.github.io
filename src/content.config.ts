@@ -30,7 +30,14 @@ const apps = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(), // one or two sentences, shown on the card and at the top of the intro page
+    seoDescription: z.string().optional(), // shorter text for search results (150-160 characters); defaults to summary
     url: z.string(), // where "Open app" goes: https://... or a path on this site
+    // web: runs in the browser. software / firmware: installed or flashed; `url` points to its documentation.
+    kind: z.enum(['web', 'software', 'firmware']).default('web'),
+    linkLabel: z.string().optional(), // button text instead of "Open app", e.g. "Read the docs"
+    os: z.string().optional(), // where it runs, for software and firmware (e.g. "Linux, macOS, Windows (Docker)")
+    license: z.string().optional(), // SPDX id, e.g. Apache-2.0
+    download: z.string().url().optional(), // releases page
     category: z.enum(['Research', 'Side project']),
     status: z.enum(['Live', 'Beta', 'Archived']).default('Live'),
     date: z.coerce.date(),

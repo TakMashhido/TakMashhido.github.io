@@ -4,7 +4,8 @@ import Icon from './Icon.astro';
 import { hostOf, type App } from '../scripts/apps';
 interface Props { app: App }
 const { app } = Astro.props;
-const { title, summary, url, category, status, tags, stack, art, screenshot, screenshotAlt } = app.data;
+const { title, summary, url, kind, linkLabel, category, status, tags, stack, art, screenshot, screenshotAlt } = app.data;
+const cta = linkLabel ?? (kind === 'web' ? 'Open app' : 'Read the docs');
 const search = `${title} ${summary} ${tags.join(' ')} ${stack.join(' ')} ${category}`.toLowerCase();
 const tone = category === 'Research' ? 'research' : 'side';
 ---
@@ -23,7 +24,7 @@ const tone = category === 'Research' ? 'research' : 'side';
   <p class="muted summary">{summary}</p>
   {stack.length > 0 && <ul class="stack">{stack.map((s) => <li>{s}</li>)}</ul>}
   <div class="actions">
-    <a class="btn btn-sm btn-primary" href={url} target="_blank" rel="noopener">Open app <Icon name="external" /></a>
+    <a class="btn btn-sm btn-primary" href={url} target="_blank" rel="noopener">{cta} <Icon name="external" /></a>
     <a class="btn btn-sm" href={`/apps/${app.id}/`}>About this app</a>
   </div>
 </article>

@@ -50,7 +50,8 @@ export const person = {
   knowsAbout: [
     'Hardware security', 'Physically unclonable functions (PUF)', 'PUF-based authentication', 'Internet of Things security',
     'Internet of Vehicles', 'Blockchain consensus', 'Post-quantum cryptography', 'Distributed quantum computing',
-    'Cyber-physical systems', 'Edge computing',
+    'Cyber-physical systems', 'Edge computing', 'Quantum digital twins', 'QPU emulation', 'Quantum noise modelling',
+    'FIDO2 and passkeys', 'Hardware security keys', 'Embedded firmware security',
   ],
   sameAs: socials.filter((s) => !s.demo).map((s) => s.href),
 };

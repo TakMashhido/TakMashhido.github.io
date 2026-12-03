@@ -16,22 +16,27 @@ export async function getStaticPaths() {
 interface Props { app: App; others: App[] }
 const { app, others } = Astro.props;
 const { Content } = await render(app);
-const { title, summary, url, category, status, date, tags, stack, repo, paper, post, art, screenshot, screenshotAlt } = app.data;
+const { title, summary, url, kind, linkLabel, os, license, download, category, status, date, tags, stack, repo, paper, post, art, screenshot, screenshotAlt } = app.data;
+const isWeb = kind === 'web';
+const cta = linkLabel ?? (isWeb ? 'Open app' : 'Read the docs');
 const pub = paper ? publications.find((p) => p.id === paper) : undefined;
 const blogPost = post ? (await getPosts()).find((p) => p.id === post) : undefined;
 const tone = category === 'Research' ? 'research' : 'side';
 const pageUrl = abs(`/apps/${app.id}/`);
 const appUrl = isExternal(url) ? url : abs(url);
 const software = {
-  '@type': 'WebApplication',
+  '@type': isWeb ? 'WebApplication' : 'SoftwareApplication',
   '@id': `${pageUrl}#app`,
   name: title,
   description: summary,
   url: appUrl,
   mainEntityOfPage: pageUrl,
-  applicationCategory: category === 'Research' ? 'EducationalApplication' : 'UtilitiesApplication',
-  operatingSystem: 'Any (runs in a web browser)',
-  browserRequirements: 'Requires JavaScript and a modern web browser',
+  applicationCategory: kind === 'firmware' ? 'SecurityApplication' : kind === 'software' ? 'DeveloperApplication' : category === 'Research' ? 'EducationalApplication' : 'UtilitiesApplication',
+  ...(isWeb
+    ? { operatingSystem: 'Any (runs in a web browser)', browserRequirements: 'Requires JavaScript and a modern web browser' }
+    : { operatingSystem: os ?? 'Linux, macOS, Windows', softwareHelp: { '@type': 'CreativeWork', url: appUrl } }),
+  ...(license ? { license: `https://spdx.org/licenses/${license}.html` } : {}),
+  ...(download ? { downloadUrl: download } : {}),
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   isAccessibleForFree: true,
   author: { '@id': PERSON_ID },
@@ -39,11 +44,11 @@ const software = {
   datePublished: date.toISOString(),
   keywords: [...tags, ...stack].join(', '),
   ...(screenshot ? { screenshot: abs(screenshot), image: abs(screenshot) } : {}),
-  ...(repo ? { sameAs: [repo] } : {}),
+  ...(repo ? { sameAs: [repo], codeRepository: repo } : {}),
   ...(pub?.doi ? { citation: `https://doi.org/${pub.doi}` } : {}),
 };
 ---
-<Base title={title} description={summary} image={screenshot} imageAlt={screenshotAlt}
+<Base title={title} description={app.data.seoDescription ?? summary} image={screenshot} imageAlt={screenshotAlt}
   crumbs={[{ name: 'Apps', path: '/apps/' }, { name: title, path: `/apps/${app.id}/` }]} schema={[software]}>
   <article class="wrap app-page">
     <a class="back" href="/apps/"><Icon name="arrowLeft" /> All apps</a>
@@ -57,7 +62,8 @@ const software = {
         <h1>{title}</h1>
         <p class="lede">{summary}</p>
         <div class="cta">
-          <a class="btn btn-primary btn-lg" href={url} target="_blank" rel="noopener"><Icon name="play" /> Open app</a>
+          <a class="btn btn-primary btn-lg" href={url} target="_blank" rel="noopener"><Icon name={isWeb ? 'play' : 'file'} /> {cta}</a>
+          {download && <a class="btn" href={download} rel="noopener"><Icon name="download" /> Download</a>}
           {repo && <a class="btn" href={repo} rel="noopener"><Icon name="code" /> Source code</a>}
         </div>
         <p class="opens muted">Opens in a new tab{isExternal(url) ? ` on ${hostOf(url)}` : ''}.</p>
@@ -77,6 +83,9 @@ const software = {
       <aside class="facts clay-sm" aria-label="App details">
         <dl>
           <dt>Status</dt><dd>{status}</dd>
+          {!isWeb && <><dt>Type</dt><dd>{kind === 'firmware' ? 'Firmware' : 'Software'}</dd></>}
+          {os && <><dt>Runs on</dt><dd>{os}</dd></>}
+          {license && <><dt>License</dt><dd>{license}</dd></>}
           <dt>Released</dt><dd><time datetime={date.toISOString()}>{formatDate(date)}</time></dd>
           {stack.length > 0 && <><dt>Built with</dt><dd><ul class="stack">{stack.map((s) => <li>{s}</li>)}</ul></dd></>}
           {pub && <><dt>Related paper</dt><dd><a href={pub.url}>{pub.title}</a></dd></>}

@@ -9,9 +9,9 @@ const apps = await getApps();
 const cats = ['Research', 'Side project'] as const;
 const count = (c: string) => apps.filter((a) => a.data.category === c).length;
 ---
-<Base title="Apps" description="Apps built by Koustav Kumar Mondal, from research demos to weekend projects. Open any of them and try it." crumbs={[{ name: 'Apps', path: '/apps/' }]} schema={[{ '@type': 'CollectionPage', '@id': abs('/apps/#page'), url: abs('/apps/'), name: 'Apps by Koustav Kumar Mondal', author: { '@id': PERSON_ID } }]}>
+<Base title="Apps and research software" description="Research software, firmware and apps by Koustav Kumar Mondal: QPUTwin quantum digital twins, SecTrustKey FIDO2 security key, PUFAnalytics and more." crumbs={[{ name: 'Apps', path: '/apps/' }]} schema={[{ '@type': 'CollectionPage', '@id': abs('/apps/#page'), url: abs('/apps/'), name: 'Apps and research software by Koustav Kumar Mondal', author: { '@id': PERSON_ID } }]}>
   <PageHero title="Apps" art="code">
-    <p class="lede">Things I've built, from research demos to weekend projects. Open any of them and try it, or read what it does first.</p>
+    <p class="lede">Research software, firmware and apps I've built, from quantum digital twins and security keys to weekend projects. Open one, read its docs, or read what it does first.</p>
   </PageHero>
 
   {apps.length > 0 ? (

@@ -18,12 +18,29 @@ export async function getStaticPaths() {
   return [...map.entries()].map(([tag, v]) => ({ params: { tag }, props: v }));
 }
 const { name, posts } = Astro.props;
+const path = Astro.url.pathname;
+const titles = posts.map((p) => p.data.title);
+const clip = (s: string, n: number) => (s.length <= n ? s : `${s.slice(0, s.lastIndexOf(' ', n - 1)).replace(/[,;:]$/, '')}…`);
+const description = clip(`${name} articles by Koustav Kumar Mondal: ${titles.join('; ')}.`, 158);
+const list = {
+  '@type': 'CollectionPage',
+  '@id': `${abs(path)}#page`,
+  url: abs(path),
+  name: `${name} articles by Koustav Kumar Mondal`,
+  about: { '@type': 'Thing', name },
+  author: { '@id': PERSON_ID },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: posts.length,
+    itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/blog/${p.id}/`), name: p.data.title })),
+  },
+};
 ---
-<Base title={`Posts tagged ${name}`} description={`Blog posts about ${name}.`} crumbs={[{ name: 'Blog', path: '/blog/' }, { name: `Tag: ${name}`, path: Astro.url.pathname }]} noindex>
+<Base title={`${name}: articles and tutorials`} description={description} crumbs={[{ name: 'Blog', path: '/blog/' }, { name, path }]} schema={[list]}>
   <section class="page-hero wrap">
     <a class="back" href="/blog/"><Icon name="arrowLeft" /> All posts</a>
-    <h1>#{name}</h1>
-    <p class="lede">{posts.length} {posts.length === 1 ? 'post' : 'posts'} with this tag.</p>
+    <h1>{name}</h1>
+    <p class="lede">{posts.length} {posts.length === 1 ? 'article' : 'articles'} on {name}: {titles.join(', ')}.</p>
   </section>
   <section class="wrap" style="margin-top: 32px">
     <div class="grid-3">{posts.map((p) => <PostCard post={p} />)}</div>

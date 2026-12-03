@@ -4,6 +4,8 @@ import Base from '../layouts/Base.astro';
 import PufDemo from '../components/PufDemo.astro';
 import PubItem from '../components/PubItem.astro';
 import PostCard from '../components/PostCard.astro';
+import AppCard from '../components/AppCard.astro';
+import { getApps } from '../scripts/apps';
 import Icon from '../components/Icon.astro';
 import ClayArt from '../components/ClayArt.astro';
 import headshot from '../assets/headshot.jpg';
@@ -13,6 +15,7 @@ import { getPosts } from '../scripts/blog';
 import { PERSON_ID, WEBSITE_ID, SITE_URL } from '../scripts/seo';
 
 const posts = (await getPosts()).slice(0, 3);
+const apps = (await getApps()).filter((a) => a.data.featured).slice(0, 3);
 const selected = ['mondal2025aes', 'mondal2025bcpuf', 'mondal2026rpoe', 'nahar2024clouds'].map((id) => publications.find((p) => p.id === id)!);
 
 const themes = [
@@ -78,6 +81,18 @@ const profile = { '@type': 'ProfilePage', '@id': `${SITE_URL}/#profile`, url: `$
       {selected.map((p) => <PubItem pub={p} compact />)}
     </div>
   </section>
+
+  {apps.length > 0 && (
+    <section class="section wrap" aria-labelledby="apps-h">
+      <div class="section-head">
+        <h2 id="apps-h">Software and tools</h2>
+        <a href="/apps/">All apps and software</a>
+      </div>
+      <div class="grid-3">
+        {apps.map((a) => <AppCard app={a} />)}
+      </div>
+    </section>
+  )}
 
   <section class="section wrap" aria-labelledby="blog-h">
     <div class="section-head">

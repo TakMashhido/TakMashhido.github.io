@@ -42,9 +42,10 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      // Tag pages are thin lists (noindex); the two apps are separate static sites under this domain.
-      filter: (page) => !page.includes('/blog/tags/') && !page.endsWith('/404/'),
-      customPages: [`${SITE}/PUFAnalytics/`, `${SITE}/NebulaTransfer/`],
+      // The apps and docs below are separate static sites under this domain (the docs have their own
+      // sitemaps too, listed in public/robots.txt).
+      filter: (page) => !page.endsWith('/404/'),
+      customPages: [`${SITE}/PUFAnalytics/`, `${SITE}/NebulaTransfer/`, `${SITE}/qputwin-docs/`, `${SITE}/SecTrustKey/`],
       serialize(item) {
         const d = lastmod.get(item.url);
         if (d) item.lastmod = d.toISOString();
