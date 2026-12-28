@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="For you">
+<meta property="og:description" content="Open it with the sound on.">
+<title>For you</title>
+<style>
+html,body{margin:0;height:100%;background:#070518;color:#ffeef3;color-scheme:dark}
+body{display:grid;place-items:center;text-align:center;font:italic 22px/1.4 Georgia,serif}
+p{margin:0;padding:24px;max-width:22em}
+.heart{font-style:normal;font-size:44px;color:#ff7fa6;animation:glow 1.8s ease-in-out infinite}
+@keyframes glow{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.heart{animation:none}}
+</style>
+</head>
+<body>
+<p id="note" class="heart" role="status" aria-label="Opening">&#9829;&#xFE0E;</p>
+<script>
+// page.bin is AES-GCM encrypted (12-byte IV first). The key is the part of the link after "#",
+// which browsers never send to the server.
+(async () => {
+  const say = (text) => { const n = document.getElementById('note'); n.className = ''; n.removeAttribute('aria-label'); n.textContent = text; };
+  const key = location.hash.slice(1);
+  if (!/^[\w-]{22}$/.test(key)) return say('This link is missing its last part. Please open the full link you were sent.');
+  let data;
+  try {
+    const res = await fetch('page.bin');
+    if (!res.ok) throw new Error(res.status);
+    data = new Uint8Array(await res.arrayBuffer());
+  } catch { return say('The page did not load. Please check your connection and refresh.'); }
+  let html;
+  try {
+    const raw = Uint8Array.from(atob(key.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+    const k = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
+    html = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: data.subarray(0, 12) }, k, data.subarray(12)));
+  } catch { return say('This link is not complete. Please open the full link you were sent.'); }
+  document.open(); document.write(html); document.close();
+})();
+</script>
+</body>
+</html>
