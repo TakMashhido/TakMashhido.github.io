@@ -38,6 +38,7 @@ const apps = defineCollection({
     os: z.string().optional(), // where it runs, for software and firmware (e.g. "Linux, macOS, Windows (Docker)")
     license: z.string().optional(), // SPDX id, e.g. Apache-2.0
     download: z.string().url().optional(), // releases page
+    appCategory: z.string().optional(), // schema.org applicationCategory when the default guess is wrong, e.g. MultimediaApplication
     category: z.enum(['Research', 'Side project']),
     status: z.enum(['Live', 'Beta', 'Archived']).default('Live'),
     date: z.coerce.date(),

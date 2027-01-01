@@ -16,7 +16,7 @@ export async function getStaticPaths() {
 interface Props { app: App; others: App[] }
 const { app, others } = Astro.props;
 const { Content } = await render(app);
-const { title, summary, url, kind, linkLabel, os, license, download, category, status, date, tags, stack, repo, paper, post, art, screenshot, screenshotAlt } = app.data;
+const { title, summary, url, kind, linkLabel, os, license, download, appCategory, category, status, date, tags, stack, repo, paper, post, art, screenshot, screenshotAlt } = app.data;
 const isWeb = kind === 'web';
 const cta = linkLabel ?? (isWeb ? 'Open app' : 'Read the docs');
 const pub = paper ? publications.find((p) => p.id === paper) : undefined;
@@ -31,7 +31,7 @@ const software = {
   description: summary,
   url: appUrl,
   mainEntityOfPage: pageUrl,
-  applicationCategory: kind === 'firmware' ? 'SecurityApplication' : kind === 'software' ? 'DeveloperApplication' : category === 'Research' ? 'EducationalApplication' : 'UtilitiesApplication',
+  applicationCategory: appCategory ?? (kind === 'firmware' ? 'SecurityApplication' : kind === 'software' ? 'DeveloperApplication' : category === 'Research' ? 'EducationalApplication' : 'UtilitiesApplication'),
   ...(isWeb
     ? { operatingSystem: 'Any (runs in a web browser)', browserRequirements: 'Requires JavaScript and a modern web browser' }
     : { operatingSystem: os ?? 'Linux, macOS, Windows', softwareHelp: { '@type': 'CreativeWork', url: appUrl } }),
