@@ -245,5 +245,31 @@
    "chicago": "Mondal, Koustav Kumar, and Deepsubhra Guha Roy. 2022. “Quantum Aware Distributed Ledger Technology for Blockchain-Based IoT Network.” Blockchain Based Internet of Things, 267–88. https://doi.org/10.1007/978-981-16-9260-4_11.",
    "harvard": "Mondal, K.K. and Guha Roy, D. (2022) ‘Quantum Aware Distributed Ledger Technology for Blockchain-Based IoT Network,’ Blockchain based Internet of Things, pp. 267–288. Available at: https://doi.org/10.1007/978-981-16-9260-4_11."
   }
+ },
+ "mondal2026qputwin": {
+  "doi": "10.48550/arXiv.2612.00700",
+  "year": 2026,
+  "details": null,
+  "bibtex": "@misc{mondal2026qputwin,\n  title = {QPUTwin: Calibration-Faithful, Service-Oriented Digital Twins of Trapped-Ion and Superconducting Quantum Processors},\n  author = {Mondal, Koustav Kumar and Buyya, Rajkumar},\n  year = {2026},\n  month = dec,\n  eprint = {2612.00700},\n  archivePrefix = {arXiv},\n  primaryClass = {cs.ET},\n  publisher = {arXiv},\n  doi = {10.48550/arXiv.2612.00700},\n  url = {https://arxiv.org/abs/2612.00700}\n}",
+  "styles": {
+   "apa": "Mondal, K. K., & Buyya, R. (2026). QPUTwin: Calibration-Faithful, Service-Oriented Digital Twins of Trapped-Ion and Superconducting Quantum Processors (Version 1). arXiv. https://doi.org/10.48550/arXiv.2612.00700",
+   "ieee": "K. K. Mondal and R. Buyya, “QPUTwin: Calibration-Faithful, Service-Oriented Digital Twins of Trapped-Ion and Superconducting Quantum Processors,” 2026, arXiv. doi: 10.48550/arXiv.2612.00700.",
+   "mla": "Mondal, Koustav Kumar, and Rajkumar Buyya. “QPUTwin: Calibration-Faithful, Service-Oriented Digital Twins of Trapped-Ion and Superconducting Quantum Processors.” Version 1, arXiv, 2026, https://doi.org/10.48550/arXiv.2612.00700.",
+   "chicago": "Mondal, Koustav Kumar, and Rajkumar Buyya. 2026. “QPUTwin: Calibration-Faithful, Service-Oriented Digital Twins of Trapped-Ion and Superconducting Quantum Processors.” Version 1. Preprint, arXiv. https://doi.org/10.48550/arXiv.2612.00700.",
+   "harvard": "Mondal, K.K. and Buyya, R. (2026) “QPUTwin: Calibration-Faithful, Service-Oriented Digital Twins of Trapped-Ion and Superconducting Quantum Processors.” arXiv. Available at: https://doi.org/10.48550/arXiv.2612.00700."
+  }
+ },
+ "mondal2026iquantum2": {
+  "doi": "10.48550/arXiv.2612.49403",
+  "year": 2026,
+  "details": null,
+  "bibtex": "@misc{mondal2026iquantum2,\n  title = {iQuantum2: An Integrated Toolkit with Multi-Architecture, Networking and Fault-Tolerance for Next-Generation Quantum Computing},\n  author = {Mondal, Koustav Kumar and Buyya, Rajkumar},\n  year = {2026},\n  month = dec,\n  eprint = {2612.49403},\n  archivePrefix = {arXiv},\n  primaryClass = {quant-ph},\n  publisher = {arXiv},\n  doi = {10.48550/arXiv.2612.49403},\n  url = {https://arxiv.org/abs/2612.49403}\n}",
+  "styles": {
+   "apa": "Mondal, K. K., & Buyya, R. (2026). iQuantum2: An Integrated Toolkit with Multi-Architecture, Networking and Fault-Tolerance for Next-Generation Quantum Computing (Version 1). arXiv. https://doi.org/10.48550/arXiv.2612.49403",
+   "ieee": "K. K. Mondal and R. Buyya, “iQuantum2: An Integrated Toolkit with Multi-Architecture, Networking and Fault-Tolerance for Next-Generation Quantum Computing,” 2026, arXiv. doi: 10.48550/arXiv.2612.49403.",
+   "mla": "Mondal, Koustav Kumar, and Rajkumar Buyya. “iQuantum2: An Integrated Toolkit with Multi-Architecture, Networking and Fault-Tolerance for Next-Generation Quantum Computing.” Version 1, arXiv, 2026, https://doi.org/10.48550/arXiv.2612.49403.",
+   "chicago": "Mondal, Koustav Kumar, and Rajkumar Buyya. 2026. “iQuantum2: An Integrated Toolkit with Multi-Architecture, Networking and Fault-Tolerance for Next-Generation Quantum Computing.” Version 1. Preprint, arXiv. https://doi.org/10.48550/arXiv.2612.49403.",
+   "harvard": "Mondal, K.K. and Buyya, R. (2026) “iQuantum2: An Integrated Toolkit with Multi-Architecture, Networking and Fault-Tolerance for Next-Generation Quantum Computing.” arXiv. Available at: https://doi.org/10.48550/arXiv.2612.49403."
+  }
  }
 }

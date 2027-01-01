@@ -50,7 +50,7 @@ const related = publications
 
     {pub.pdf && (
       <p class="note muted">
-        The PDF is the author's copy for personal and research use. Please cite the published version{pub.doi && <> (<a href={`https://doi.org/${pub.doi}`} rel="noopener">doi:{pub.doi}</a>)</>}.
+        The PDF is the author's copy for personal and research use. Please cite the {pub.type === 'preprint' ? 'arXiv version' : 'published version'}{pub.doi && <> (<a href={`https://doi.org/${pub.doi}`} rel="noopener">doi:{pub.doi}</a>)</>}.
       </p>
     )}
 

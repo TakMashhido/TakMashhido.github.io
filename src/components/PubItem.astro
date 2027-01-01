@@ -37,7 +37,7 @@ const scholar = `https://scholar.google.com/scholar?q=${encodeURIComponent(`"${p
     <div class="links">
       {!page && pub.slug && <a class="btn btn-sm btn-primary" href={pub.url}><Icon name="file" /> Abstract{pub.pdf ? ' & PDF' : ''}</a>}
       {page && pub.pdf && <a class="btn btn-sm btn-primary" href={pub.pdf}><Icon name="download" /> Download PDF</a>}
-      {pub.doi && <a class:list={['btn', 'btn-sm', { 'btn-primary': !pub.slug }]} href={doiUrl(pub.doi)} rel="noopener"><Icon name="link" /> Publisher's version</a>}
+      {pub.doi && <a class:list={['btn', 'btn-sm', { 'btn-primary': !pub.slug }]} href={doiUrl(pub.doi)} rel="noopener"><Icon name="link" /> {pub.type === 'preprint' ? 'View on arXiv' : "Publisher's version"}</a>}
       {pub.type !== 'patent' && <a class="btn btn-sm" href={scholar} rel="noopener"><Icon name="search" /> Google Scholar</a>}
       <details class="cite">
         <summary class="btn btn-sm"><Icon name="quote" /> Cite</summary>
@@ -53,7 +53,7 @@ const scholar = `https://scholar.google.com/scholar?q=${encodeURIComponent(`"${p
               <button type="button" class="btn btn-sm copy-cite"><Icon name="copy" /> Copy {t.label}</button>
             </div>
           ))}
-          <p class="cite-src">Citation data from Crossref (publisher metadata via doi.org).</p>
+          <p class="cite-src">{pub.type === 'preprint' ? 'Citation data from DataCite (arXiv metadata via doi.org).' : 'Citation data from Crossref (publisher metadata via doi.org).'}</p>
         </div>
       </details>
     </div>
@@ -67,6 +67,7 @@ const scholar = `https://scholar.google.com/scholar?q=${encodeURIComponent(`"${p
   .type-journal { background: var(--primary); color: var(--primary-ink); }
   .type-conference { background: var(--mint); color: var(--mint-ink); }
   .type-chapter { background: var(--butter); color: var(--butter-ink); }
+  .type-preprint { background: #cdbff7; color: #2b1a5c; }
   .type-patent { background: var(--rose); color: #4a0f1d; }
   .pub-title { margin-bottom: 8px; font-size: var(--step-1); }
   .pub-page .pub-title { font-size: var(--step-3); line-height: 1.15; margin-bottom: 14px; }

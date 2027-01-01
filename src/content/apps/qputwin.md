@@ -13,6 +13,7 @@ date: 2026-11-20
 tags: [Quantum computing, Digital twin, QPU emulator, OpenQASM, Noise modelling]
 stack: [Python, NumPy, SciPy, FastAPI, Docker]
 repo: https://github.com/Cloudslab/QPUTwin
+paper: mondal2026qputwin
 art: qubit
 screenshot: /images/apps/qputwin.webp
 screenshotAlt: Qubit connectivity of the seven quantum processors QPUTwin reproduces, from all-to-all trapped-ion devices to heavy-hex and square-lattice superconducting chips
@@ -37,6 +38,8 @@ Nothing below the HTTP API uses a vendor SDK: the physics is written from scratc
 3. Compare the same circuit across trapped-ion and superconducting twins.
 
 The [documentation](https://koustavmondal.com/qputwin-docs/) has the installation guide, a quick start, a tutorial, the API reference and the benchmark results.
+
+The design and the evaluation are described in the paper, [QPUTwin: Calibration-Faithful, Service-Oriented Digital Twins of Trapped-Ion and Superconducting Quantum Processors](/publications/qputwin-calibration-faithful-service-oriented-digital-twins/) (arXiv:2612.00700). It is also the backend that runs quantum tasks in [iQuantum2](/apps/iquantum2/).
 
 ## Why I built it
 

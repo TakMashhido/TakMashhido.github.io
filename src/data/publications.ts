@@ -12,7 +12,7 @@ type PaperFile = { file: string; bytes: number; text: boolean };
 const files = paperFiles as Record<string, PaperFile>;
 const SCHOLAR_MAX_BYTES = 5 * 1024 * 1024;
 
-export type PubType = 'journal' | 'conference' | 'chapter' | 'patent';
+export type PubType = 'journal' | 'conference' | 'chapter' | 'preprint' | 'patent';
 
 export interface Publication {
   id: string;
@@ -50,11 +50,27 @@ export const typeLabels: Record<PubType, string> = {
   journal: 'Journal article',
   conference: 'Conference paper',
   chapter: 'Book chapter',
+  preprint: 'Preprint',
   patent: 'Patent',
 };
 
 type RawPublication = Pick<Publication, 'id' | 'type' | 'title' | 'authors' | 'venue' | 'details' | 'year'>;
 const raw: RawPublication[] = [
+  // Preprints (arXiv). Their citations come from DataCite, the registry of arXiv DOIs.
+  {
+    id: 'mondal2026iquantum2', type: 'preprint', year: 2026,
+    title: 'iQuantum2: An Integrated Toolkit with Multi-Architecture, Networking and Fault-Tolerance for Next-Generation Quantum Computing',
+    authors: ['K. K. Mondal', 'R. Buyya'],
+    venue: 'arXiv preprint arXiv:2612.49403',
+    details: 'quant-ph',
+  },
+  {
+    id: 'mondal2026qputwin', type: 'preprint', year: 2026,
+    title: 'QPUTwin: Calibration-Faithful, Service-Oriented Digital Twins of Trapped-Ion and Superconducting Quantum Processors',
+    authors: ['K. K. Mondal', 'R. Buyya'],
+    venue: 'arXiv preprint arXiv:2612.00700',
+    details: 'cs.ET',
+  },
   // Patent
   {
     id: 'mondal2026mems', type: 'patent', year: 2026,

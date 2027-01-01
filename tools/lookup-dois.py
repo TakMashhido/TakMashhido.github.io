@@ -8,7 +8,8 @@ def get(url):
 norm = lambda s: re.sub(r'[^a-z0-9 ]', '', s.lower())
 out = {}
 for p in pubs:
-    if p['type'] == 'patent':
+    # Patents have no DOI; arXiv preprints are on DataCite, not Crossref (see citations.json).
+    if p['type'] in ('patent', 'preprint'):
         continue
     q = urllib.parse.quote(p['title'])
     best = None

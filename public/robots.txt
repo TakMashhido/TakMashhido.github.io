@@ -3,4 +3,5 @@ Allow: /
 
 Sitemap: https://koustavmondal.com/sitemap-index.xml
 Sitemap: https://koustavmondal.com/qputwin-docs/sitemap.xml
+Sitemap: https://koustavmondal.com/iquantum2-docs/sitemap.xml
 Sitemap: https://koustavmondal.com/SecTrustKey/sitemap.xml

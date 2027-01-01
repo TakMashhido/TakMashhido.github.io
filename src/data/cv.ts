@@ -39,6 +39,7 @@ export const experience = [
     org: 'qCLOUDS Lab, School of Computing and Information Systems, Faculty of Engineering and IT, The University of Melbourne',
     points: [
       'Research on fault-tolerant distributed quantum computing.',
+      'Built QPUTwin, calibration-faithful digital twins of seven commercial quantum processors, and iQuantum2, the successor of the iQuantum toolkit on CloudSim 7 (both on arXiv).',
     ],
   },
   {
@@ -114,6 +115,8 @@ export const projects = [
     theme: 'quantum',
     points: [
       'Fault tolerance for quantum computations distributed across networked quantum processors.',
+      'QPUTwin: calibration-faithful digital twins of seven commercial QPUs behind one OpenQASM service.',
+      'iQuantum2: classical clouds, multi-architecture QPUs, quantum networks, QKD and fault tolerance on one CloudSim 7 clock.',
     ],
   },
   {

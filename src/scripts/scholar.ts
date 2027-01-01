@@ -52,6 +52,8 @@ export function scholarMeta(p: Publication): Meta[] {
     add('citation_inbook_title', p.bib.booktitle ?? venueName(p));
     add('citation_book_title', p.bib.booktitle ?? venueName(p));
   }
+  // arXiv's own abstract pages carry citation_arxiv_id, which lets Scholar merge this copy with arXiv's.
+  if (p.type === 'preprint') add('citation_arxiv_id', p.bib.eprint);
   add('citation_publisher', p.bib.publisher);
   add('citation_volume', p.bib.volume);
   add('citation_issue', p.bib.number);
@@ -82,6 +84,8 @@ export function workNode(p: Publication, withAbstract = false) {
     genre: typeLabels[p.type],
     ...(p.type === 'patent'
       ? { description: p.details ? `${p.venue}. ${p.details}` : p.venue }
+      : p.type === 'preprint'
+      ? { creativeWorkStatus: 'Preprint' }
       : {
           isPartOf: p.type === 'chapter'
             ? { '@type': 'Book', name: p.bib.booktitle ?? venueName(p), ...(p.bib.isbn ? { isbn: p.bib.isbn } : {}) }
@@ -89,7 +93,12 @@ export function workNode(p: Publication, withAbstract = false) {
         }),
     ...(p.bib.publisher ? { publisher: { '@type': 'Organization', name: p.bib.publisher } } : {}),
     ...(pages ? { pageStart: pages[0], ...(pages[1] ? { pageEnd: pages[1] } : {}) } : {}),
-    ...(p.doi ? { sameAs: doiUrl(p.doi), identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: p.doi, url: doiUrl(p.doi) } } : {}),
+    ...(p.type === 'preprint' && p.bib.eprint
+      ? { sameAs: [doiUrl(p.doi ?? ''), `https://arxiv.org/abs/${p.bib.eprint}`], identifier: [
+          { '@type': 'PropertyValue', propertyID: 'DOI', value: p.doi, url: doiUrl(p.doi ?? '') },
+          { '@type': 'PropertyValue', propertyID: 'arXiv', value: p.bib.eprint, url: `https://arxiv.org/abs/${p.bib.eprint}` },
+        ] }
+      : p.doi ? { sameAs: doiUrl(p.doi), identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: p.doi, url: doiUrl(p.doi) } } : {}),
     ...(p.pdf ? { encoding: { '@type': 'MediaObject', contentUrl: abs(p.pdf), encodingFormat: 'application/pdf' } } : {}),
     ...(withAbstract && p.abstract && !p.abstractIsExcerpt ? { abstract: p.abstract } : {}),
   };

@@ -1,8 +1,8 @@
 ---
 import { publications, typeLabels, type PubType } from '../../data/publications';
 // Stacked bars: publications per year, split by type.
-const types: PubType[] = ['journal', 'conference', 'chapter', 'patent'];
-const colors: Record<PubType, string> = { journal: 'var(--s1)', conference: 'var(--s2)', chapter: 'var(--s3)', patent: 'var(--s4)' };
+const types: PubType[] = ['journal', 'conference', 'chapter', 'preprint', 'patent'];
+const colors: Record<PubType, string> = { journal: 'var(--s1)', conference: 'var(--s2)', chapter: 'var(--s3)', preprint: 'var(--s5)', patent: 'var(--s4)' };
 const years = [...new Set(publications.map((p) => p.year))].sort((a, b) => a - b);
 const data = years.map((yr) => ({ yr, ...Object.fromEntries(types.map((t) => [t, publications.filter((p) => p.year === yr && p.type === t).length])) })) as ({ yr: number } & Record<PubType, number>)[];
 const totals = data.map((d) => types.reduce((s, t) => s + d[t], 0));

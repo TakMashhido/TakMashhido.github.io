@@ -258,9 +258,9 @@ textarea.input { min-height: 170px; resize: vertical; }
 @media (max-width: 900px) { .dg-hint { display: block; } }
 
 /* ---------- Charts (palette validated with the dataviz validator, both modes) ---------- */
-.viz { --s1: #2f54d6; --s2: #d95926; --s3: #14946a; --s4: #b77a00; --grid: color-mix(in srgb, var(--ink) 12%, transparent); position: relative; }
-:root[data-theme='dark'] .viz { --s1: #6f8ff0; --s2: #d95926; --s3: #199e70; --s4: #c98500; }
-@media (prefers-color-scheme: dark) { :root:where(:not([data-theme='light'])) .viz { --s1: #6f8ff0; --s2: #d95926; --s3: #199e70; --s4: #c98500; } }
+.viz { --s1: #2f54d6; --s2: #d95926; --s3: #14946a; --s4: #b77a00; --s5: #7a4fd0; --grid: color-mix(in srgb, var(--ink) 12%, transparent); position: relative; }
+:root[data-theme='dark'] .viz { --s1: #6f8ff0; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #a587f2; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme='light'])) .viz { --s1: #6f8ff0; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #a587f2; } }
 .viz-svg, .viz .dg-scroll > svg, .viz > svg { display: block; width: 100%; height: auto; overflow: visible; }
 .viz text { font-family: var(--font-ui); fill: var(--ink-soft); font-size: 12px; }
 .viz .axis-title { fill: var(--ink-soft); font-weight: 600; }
